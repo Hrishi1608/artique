@@ -1,0 +1,200 @@
+/* src/assets/ArtistProfile.css */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Find and replace this rule in src/assets/ArtistProfile.css */
+
+.profile-container {
+  max-width: 975px;  /* Set a nice, wide max-width for desktops */
+  width: 100%;       /* Ensure it can shrink on smaller screens */
+  margin: 40px auto; /* This centers the container on the page */
+  padding: 0 20px;
+}
+
+/* --- Instagram Header Styles --- */
+.profile-header-insta {
+  display: flex; /* This creates the horizontal layout */
+  align-items: center;
+  gap: 50px;
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.profile-avatar-insta {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-info-insta {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-name-insta {
+  font-size: 28px;
+  font-weight: 300;
+}
+
+.profile-stats-insta {
+  display: flex; /* This aligns the stats horizontally */
+  gap: 40px;
+  font-size: 16px;
+}
+
+.profile-actions-insta {
+  display: flex; /* This aligns the buttons horizontally */
+  gap: 10px;
+}
+
+.btn-follow, .btn-message {
+  border: 1px solid #dbdbdb;
+  background-color: #efefef;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-follow:not(.following) {
+  background-color: #0095f6;
+  color: white;
+  border-color: #0095f6;
+}
+.btn-follow.following {
+  background-color: transparent;
+}
+
+
+/* --- Content Tabs Styles --- */
+.profile-nav-tabs {
+  display: flex; /* This aligns the tabs horizontally */
+  justify-content: center;
+  gap: 60px;
+  border-top: 1px solid #dbdbdb;
+}
+
+.profile-tab {
+  background: none;
+  border: none;
+  padding: 18px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8e8e8e;
+  letter-spacing: 1px;
+  border-top: 1px solid transparent;
+  margin-top: -1px;
+}
+
+.profile-tab.active {
+  color: #262626;
+  border-top: 1px solid #262626;
+}
+
+/* --- Content Grid Styles --- */
+/* Replace existing .content-grid styles in ArtistProfile.css */
+
+.content-grid {
+  display: grid;
+  /* This is the default for desktop: 3 columns */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 28px;
+  margin-top: 30px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* This media query will ONLY apply on screens smaller than 768px */
+@media (max-width: 768px) {
+  .content-grid {
+    /* Change to 2 columns on tablets */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px;
+  }
+}
+
+/* This media query will ONLY apply on screens smaller than 480px */
+@media (max-width: 480px) {
+  .content-grid {
+    /* Change to 1 column on phones */
+    grid-template-columns: 1fr; 
+  }
+}
+
+/* The rest of your grid styles are fine */
+
+
+.grid-item {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%;
+  background-color: #efefef;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.grid-item img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.grid-item:hover img {
+  transform: scale(1.05);
+}
+
+.item-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.grid-item:hover .item-overlay {
+  opacity: 1;
+}
+
+.item-title {
+  font-size: 18px;
+  font-weight: 600;
+  transform: translateY(10px);
+  transition: transform 0.4s ease;
+}
+
+.item-price {
+  font-size: 16px;
+  transform: translateY(10px);
+  transition: transform 0.4s ease 0.1s;
+}
+
+.grid-item:hover .item-title,
+.grid-item:hover .item-price {
+  transform: translateY(0);
+}
+
+.grid-item-text {
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  padding: 20px;
+}
+/* REMOVED the extra closing brace from the end of the file */

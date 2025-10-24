@@ -1,0 +1,115 @@
+{
+  "artists": [
+    {
+      "id": "eren-yeager",
+      "name": "Eren Yeager",
+      "avatarUrl": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=400&fit=crop",
+      "about": "Passionate artist and creative soul...",
+      "postsCount": 265,
+      "followersCount": "974k",
+      "followingCount": 444,
+      "portfolio": [],
+      "shopItems": [
+        { 
+          "id": "s1", 
+          "title": "Intricate Mandala Print", 
+           "price": 2290, 
+          "imageUrl": "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=400&h=400&fit=crop"
+        },
+        { 
+          "id": "s2", 
+          "title": "Abstract Canvas Art", 
+           "price": 1340, 
+          "imageUrl": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=400&h=400&fit=crop" 
+        },
+        { 
+          "id": "s3", 
+          "title": "Ceramic Creations", 
+            "price": 1999,
+          "imageUrl": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=400&h=400&fit=crop"
+        }
+      ],
+      "classes": [
+        { 
+          "id": "c1", 
+          "title": "Mandala Art Fundamentals", 
+          "price": 4999,
+          "description": "Learn the basics of creating beautiful mandalas from scratch." 
+        },
+        { 
+          "id": "c2", 
+          "title": "Acrylic Painting Masterclass",
+          "price": 6999, 
+          "description": "Dive deep into acrylic techniques and create stunning artwork."
+        }
+      ]
+    }
+  ],  "artistsProfile": [
+    {
+      "id": "john-doe",
+      "name": "John Doe",
+      "avatarUrl": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=400&fit=crop",
+      "about": "An innovative artist blending traditional techniques with modern aesthetics.",
+      "postsCount": 320,
+      "followersCount": "850k",
+      "followingCount": 500,
+      "portfolio": [],
+      "shopItems": [],
+      "classes": []
+    },
+    {
+      "id": "anne-hatheway",
+      "name": "Anne Hatheway",
+      "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
+      "about": "A creative musician known for inspiring melodies and intricate compositions.",
+      "postsCount": 150,
+      "followersCount": "1.2m",
+      "followingCount": 300,
+      "portfolio": [],
+      "shopItems": [],
+      "classes": []
+    }
+  ],
+  "products": [],
+  "users": [
+    {
+      "id": "admin@artique.com",
+      "username": "Admin",
+      "email": "admin@artique.com",
+      "password": "adminpassword",
+      "role": "admin"
+    },
+    {
+      "id": "mishrahrishi21@gmail.com",
+      "username": "admin",
+      "email": "mishrahrishi21@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "mishrahrishi21@gmail.com",
+      "username": "admin",
+      "email": "mishrahrishi21@gmail.com",
+      "password": "123456",
+      "profilePicUrl": "",
+      "aboutMe": "",
+      "socials": {
+        "instagram": "",
+        "facebook": "",
+        "twitter": ""
+      },
+      "role": "artist",
+      "status": "pending"
+    }
+  ],
+  "courses": [
+    {
+      "id": "1",
+      "title": "Mandala Art Fundamentals",
+      "description": "Learn the basics of creating beautiful mandalas from scratch. Perfect for beginners!",
+      "duration": "6 weeks",
+      "price": 4999,
+      "artistId": "eren-yeager",
+      "artistName": "Eren Yeager"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+/* src/assets/ArtistSignUp.css */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.form-container {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  padding: 50px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.logo-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+}
+
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #e0e0e0;
+  z-index: 0;
+}
+
+.progress-line {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.5s ease;
+  z-index: 1;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: all 0.3s;
+  z-index: 2;
+}
+.step-circle.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-color: #667eea;
+  color: white;
+  transform: scale(1.1);
+}
+.step-circle.completed {
+  background: #4CAF50;
+  border-color: #4CAF50;
+  color: white;
+}
+.step-label {
+  font-size: 13px;
+  color: #888;
+  font-weight: 500;
+}
+.step-label.active {
+  color: #667eea;
+  font-weight: 600;
+}
+.form-step { display: none; }
+.form-step.active { display: block; }
+.form-title { font-size: 32px; margin-bottom: 10px; }
+.form-subtitle { font-size: 16px; color: #888; margin-bottom: 35px; }
+.form-group { margin-bottom: 25px; }
+.form-label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.form-input { width: 100%; padding: 14px 18px; border-radius: 12px; border: 2px solid #e0e0e0; }
+.form-actions { display: flex; gap: 15px; margin-top: 40px; }
+.btn { flex: 1; padding: 16px 30px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; border: none; }
+.btn-back { background: white; border: 2px solid #e0e0e0; }
+.btn-next, .btn-submit { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
