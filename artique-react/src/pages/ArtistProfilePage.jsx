@@ -2,72 +2,42 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-
 import Navbar from '../components/Navbar';
-import ProfileHeader from '../components/ProfileHeader';
-import '../assets/ArtistProfile.css';
+import ProductCard from '../components/ProductCard'; // 👈 Reusing your product card
+import '../assets/ArtistProfile.css'; // Assuming you have this CSS
 
 function ArtistProfilePage() {
   const { artistId } = useParams();
-  const { currentUser, login } = useAuth();
+  const { user } = useAuth(); // Changed from currentUser
   const navigate = useNavigate();
 
   const [artist, setArtist] = useState(null);
-  const [isFollowing, setIsFollowing] = useState(false);
-  const [activeTab, setActiveTab] = useState('shopItems');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // We are simplifying this for now. The follow logic was complex
+  // and tied to the old json-server. We can add it back later.
+  // const [isFollowing, setIsFollowing] = useState(false);
+
   useEffect(() => {
-    fetch(`http://localhost:3001/artists/${artistId}`)
+    // 👈 1. FETCH FROM YOUR NEW BACKEND ENDPOINT
+    fetch(`http://localhost:8000/api/artists/${artistId}`)
       .then(res => {
         if (!res.ok) throw new Error('Artist not found');
         return res.json();
       })
       .then(data => {
         setArtist(data);
-        if (currentUser && currentUser.following?.includes(artistId)) {
-          setIsFollowing(true);
-        } else {
-          setIsFollowing(false);
-        }
         setLoading(false);
       })
       .catch(error => {
         setError(error);
         setLoading(false);
       });
-  }, [artistId, currentUser]);
+  }, [artistId]); // Re-fetch if the artistId in the URL changes
 
-  const handleFollow = () => {
-    if (!currentUser) {
-      alert("Please log in to follow artists.");
-      navigate('/login');
-      return;
-    }
-
-    const newFollowingList = isFollowing
-      ? currentUser.following.filter(id => id !== artistId)
-      : [...(currentUser.following || []), artistId];
-
-    fetch(`http://localhost:3001/users/${currentUser.id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ following: newFollowingList }),
-    })
-    .then(res => res.json())
-    .then(updatedUser => {
-      const newFollowerCount = isFollowing ? (parseInt(artist.followersCount) || 0) - 1 : (parseInt(artist.followersCount) || 0) + 1;
-      fetch(`http://localhost:3001/artists/${artistId}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ followersCount: newFollowerCount }),
-      });
-      login(updatedUser);
-      setIsFollowing(!isFollowing);
-      setArtist(prev => ({ ...prev, followersCount: newFollowerCount }));
-    });
-  };
+  // We can add a simplified follow button back later.
+  // For now, we'll just display the profile.
 
   if (loading) {
     return <><Navbar /><div className="container profile-container">Loading Profile...</div></>;
@@ -75,44 +45,57 @@ function ArtistProfilePage() {
   if (error) {
     return <><Navbar /><div className="container profile-container">Error: {error.message}</div></>;
   }
+  if (!artist) {
+    return <><Navbar /><div className="container profile-container">Artist not found.</div></>;
+  }
 
   return (
     <>
       <Navbar />
-      <div className="container profile-container">
-        <ProfileHeader artist={artist} isFollowing={isFollowing} onFollow={handleFollow} />
+      <div className="container profile-container" style={{ position: 'relative', zIndex: 1 }}>
+        
+        {/* --- 2. UPDATED HEADER TO USE NEW DATA --- */}
+        <header className="profile-header" style={{ textAlign: 'center', color: 'black', padding: '20px' }}>
+          <img 
+            src={`http://localhost:8000/${artist.profile_pic_url}`} 
+            alt={artist.username}
+            style={{ width: '150px', height: '150px', borderRadius: '50%', objectFit: 'cover', border: '4px solid white' }}
+          />
+          <h1 style={{ margin: '10px 0' }}>{artist.username}</h1>
+          <p style={{ maxWidth: '600px', margin: '0 auto', fontSize: '1.1rem' }}>
+            {artist.about_me}
+          </p>
+          {/* We can add a follow button here later */}
+        </header>
 
+        {/* --- 3. UPDATED TABS & CONTENT --- */}
         <div className="profile-nav-tabs">
-          <button 
-            className={`profile-tab ${activeTab === 'shopItems' ? 'active' : ''}`}
-            onClick={() => setActiveTab('shopItems')}
-          >
+          <button className="profile-tab active">
             🛍️ SHOP
           </button>
-          <button 
-            className={`profile-tab ${activeTab === 'classes' ? 'active' : ''}`}
-            onClick={() => setActiveTab('classes')}
-          >
-            📚 CLASSES
-          </button>
+          {/* We can add a 'Classes' tab back when we build that feature */}
         </div>
 
-        <div className="content-grid" key={activeTab}>
-          {activeTab === 'shopItems' && (artist.shopItems ?? []).map(item => (
-            <div className="grid-item" key={item.id}>
-              <img src={item.imageUrl} alt={item.title} />
-              <div className="item-overlay">
-                <div className="item-title">{item.title}</div>
-                <div className="item-price">₹{item.price}</div>
-              </div>
-            </div>
-          ))}
-          {activeTab === 'classes' && (artist.classes ?? []).map(item => (
-            <div className="grid-item-text" key={item.id}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </div>
-          ))}
+        <div className="products-grid" key="shopItems">
+          {artist.products.length > 0 ? (
+            artist.products.map(product => (
+              <ProductCard
+                key={product.id}
+                title={product.title}
+                artist={artist.username}
+                price={product.price}
+                imageUrl={
+                  product.imageUrl.startsWith('http') 
+                    ? product.imageUrl 
+                    : `http://localhost:8000/${product.imageUrl}`
+                }
+              />
+            ))
+          ) : (
+            <p style={{ color: 'black', textAlign: 'center' }}>
+              This artist hasn't listed any products yet.
+            </p>
+          )}
         </div>
       </div>
     </>

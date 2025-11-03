@@ -1,53 +1,82 @@
 // src/pages/LoginPage.jsx
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom'; // 1. Import useNavigate
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-// You'll want to create and import a CSS file for this page
-// import '../assets/Login.css'; 
+// import '../assets/Login.css'; // Make sure you have this CSS file
 
 function LoginPage() {
-  const [email, setEmail] = useState('');
+  // --- 1. UPDATED: Changed 'email' to 'username' ---
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   
-  const { login } = useAuth(); // Get the login function from our context
-  const navigate = useNavigate(); // 2. Initialize the navigate function
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
 
-    fetch(`http://localhost:3001/users?email=${email}&password=${password}`)
-      .then(res => res.json())
-      .then(users => {
-        if (users.length > 0) {
-          alert('Login successful!');
-          login(users[0]); // Save the user to our global state
-          navigate('/marketplace'); // 3. Redirect to the marketplace on success!
-        } else {
-          setError('Invalid email or password.');
-        }
-      })
-      .catch(() => setError('An error occurred. Please try again.'));
+    try {
+      // --- 2. UPDATED: Fetching your new FastAPI login endpoint ---
+      const response = await fetch('http://localhost:8000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        // Send username and password in the body
+        body: JSON.stringify({ username, password }), 
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        // Handle errors from FastAPI (e.g., "Artist not found")
+        throw new Error(data.detail || 'Login failed');
+      }
+     
+
+      // --- 3. SUCCESS ---
+      alert('Login successful! Welcome, ' + data.username);
+      
+      // Save the user data (artist_id, username) to your global context
+      // Your AuthContext will need to be set up to handle this object
+      login({ id: data.artist_id, username: data.username, role: 'artist' });
+      login(data); 
+      
+      navigate('/marketplace'); // Redirect to the marketplace
+
+    } catch (err) {
+      console.error('Login error:', err);
+      setError(err.message);
+    }
   };
 
   return (
-    // This is a basic layout. You can style it to match your Login.html design.
-    <div className="container" style={{ paddingTop: '100px', color: 'black' }}>
+    <div 
+      className="container" 
+      style={{ 
+        paddingTop: '100px', 
+        color: 'black',
+        position: 'relative', // Added zIndex fix
+        zIndex: 1 
+      }}
+    >
       <div className="form-container">
         <h1 className="form-title">Login to Artique</h1>
         <form onSubmit={handleLogin}>
+          
+          {/* --- 4. UPDATED: Changed Email to Username --- */}
           <div className="form-group">
-            <label className="form-label">Email</label>
+            <label className="form-label">Username</label>
             <input
-              type="email"
+              type="text"
               className="form-input"
-              placeholder="your.email@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Your username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               required
             />
           </div>
+
           <div className="form-group">
             <label className="form-label">Password</label>
             <input
